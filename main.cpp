@@ -1,36 +1,68 @@
 #include <iostream>
 #include "Player.h"
+#include "Room.h"
+#include "Door.h"
+#include "KeyLock.h"
 
-int main() 
+int main()
 {
-    int rows, cols;
-
-    std::cout << "Enter rows and columns (5 to 100): ";
-    if (!(std::cin >> rows >> cols) || rows < 5 || cols < 5 || rows > 100 || cols > 100) 
-        {
-        std::cout << "Invalid size.\n";
-        return 1;
-        }
-
     Player player;
-    Room room(rows, cols, player);
+    player.placeAt(6, 3);
 
-    Item key('k'), coin('c'), gem('g');
+    // Room takes rows first, then columns.
+    Room lobby(5, 9, player);
+    Room gallery(5, 7, player);
 
-    // The room will copt the item in the map.
-    room.placeItem(&key, 1, 2);
-    room.placeItem(&coin, 1, 3);
-    room.placeItem(&gem, 2, 2);
+    Door door(&lobby, 8, 2, &gallery, 0, 2);
+
+    lobby.setDoor(&door);
+    gallery.setDoor(&door);
+
+    KeyLock lock('k');
+    door.setLock(&lock);
+
+    Item key('k'), potion('p');
+
+    lobby.placeItem(&key, 1, 6);
+    lobby.placeItem(&potion, 3, 7);
+
+    Room* currentRoom = &lobby;
 
     std::cout << "w/a/s/d to move, q to quit. Press Enter.\n";
-    room.draw();
+
+    currentRoom->draw();
     player.showInventory();
 
     char command;
-    while (std::cin >> command && command != 'q') 
+
+    while (std::cin >> command && command != 'q')
     {
-        player.move(command, room);
-        room.draw();
+        int oldRow = player.getRow();
+        int oldCol = player.getCol();
+
+        player.move(command, *currentRoom);
+
+        // Check if the player was blocked.
+        if (player.getRow() == oldRow && player.getCol() == oldCol)
+        {
+            Room* oldRoom = currentRoom;
+
+            Door* currentDoor = currentRoom->getDoor();
+
+            if (currentDoor != nullptr)
+            {
+                currentRoom = currentDoor->goThrough(
+                    player, currentRoom, command
+                );
+            }
+
+            if (currentRoom == oldRoom)
+            {
+                std::cout << "You can't go that way.\n";
+            }
+        }
+
+        currentRoom->draw();
         player.showInventory();
     }
 

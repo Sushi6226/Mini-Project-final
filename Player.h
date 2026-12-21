@@ -18,6 +18,15 @@ public:
         return col;
     }
 
+    void placeAt(int x, int y) {
+        col = x;
+        row = y;
+    }
+
+    bool hasItem(char id) const {
+        return inventory.hasItem(id);
+    }
+
     void showInventory() const {
         inventory.print();
     }
@@ -40,6 +49,7 @@ public:
         col = c;
 
         char id = room.takeItem(row, col);
+
         if (id != 0) {
             inventory.addItem(new Item(id));
         }
