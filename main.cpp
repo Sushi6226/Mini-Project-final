@@ -62,6 +62,7 @@ int main()
             }
         }
 
+        
         currentRoom->draw();
         player.showInventory();
     }

@@ -24,6 +24,7 @@ public:
     Room* goThrough(Player& player, Room* room, char direction);
 
     void setLock(KeyLock* lock);
+    
     KeyLock* getLock() const;
 };
 

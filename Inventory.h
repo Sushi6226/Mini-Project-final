@@ -17,20 +17,27 @@ public:
     Inventory(const Inventory&) = delete;
     Inventory& operator=(const Inventory&) = delete;
 
-    ~Inventory() {
-        for (int i = 0; i < count; ++i) {
+    ~Inventory() 
+    {
+        
+        for (int i = 0; i < count; ++i) 
+        {
             delete items[i];
         }
         delete[] items;
     }
 
-    void addItem(Item* item) {
+    void addItem(Item* item) 
+    {
+        
         if (item == nullptr) return;
 
-        if (count == capacity) {
+        if (count == capacity) 
+        {
             Item** bigger = new Item*[capacity * 2];
 
-            for (int i = 0; i < count; ++i) {
+            for (int i = 0; i < count; ++i) 
+            {
                 bigger[i] = items[i];
             }
 
@@ -44,9 +51,12 @@ public:
         ++count;
     }
 
-    bool hasItem(char id) const {
-        for (int i = 0; i < count; ++i) {
-            if (items[i]->getId() == id) {
+    bool hasItem(char id) const 
+    {
+        for (int i = 0; i < count; ++i) 
+        {
+            if (items[i]->getId() == id) 
+            {
                 return true;
             }
         }
@@ -54,12 +64,15 @@ public:
     }
 
     bool removeItem(char id) {
-        for (int i = 0; i < count; ++i) {
-            if (items[i]->getId() == id) {
+        for (int i = 0; i < count; ++i) 
+        {
+            if (items[i]->getId() == id) 
+            {
                 delete items[i];
 
                 // Close the gap and preserve pickup order.
-                for (int j = i + 1; j < count; ++j) {
+                for (int j = i + 1; j < count; ++j) 
+                {
                     items[j - 1] = items[j];
                 }
 

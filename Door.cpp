@@ -61,6 +61,7 @@ Room* Door::goThrough(Player& player, Room* room, char direction)
     } else {
         other = first;
     }
+    
 
     // Take one step past the door in the other room.
     player.placeAt(getX(other) + dx, getY(other) + dy);
